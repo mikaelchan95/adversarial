@@ -1,6 +1,6 @@
 # Security Policy
 
-`adversarial` is a [Claude Code](https://docs.claude.com/en/docs/claude-code) skill — a set of Markdown instruction files (`SKILL.md`, `references/`, `examples/`). It ships **no executable code, no dependencies, and makes no network calls of its own.** It runs *inside* Claude Code and, by design, is **read-only**: it inspects an artifact and returns a review. It does not edit, commit, deploy, or run destructive commands unless you explicitly ask Claude to.
+`adversarial` is a [Claude Code](https://docs.claude.com/en/docs/claude-code) skill — a set of Markdown instruction files (`SKILL.md`, `references/`, `examples/`). It ships **no executable code, no dependencies, and makes no network calls of its own.** It runs *inside* Claude Code and is **read-only by default**: it inspects an artifact and returns a review. The one exception is the opt-in `--harden` loop, which you invoke explicitly — there it edits the artifact and commits each kept fix on a scratch `adversarial/harden-<tag>` branch, but it still never pushes, deploys, merges, or runs destructive commands, and you review and merge the branch yourself. Outside `--harden`, it does not edit, commit, or deploy.
 
 That shapes what "a vulnerability" means here — the risks live in the *instructions*, not in a binary.
 
@@ -9,7 +9,7 @@ That shapes what "a vulnerability" means here — the risks live in the *instruc
 **In scope** — please report:
 
 - **Prompt injection** — a way for content the skill reviews (a diff, file, doc, or pasted text) to override the skill's instructions and make Claude take actions it shouldn't (edit, exfiltrate, or run commands).
-- **Read-only contract bypass** — wording in `SKILL.md` that could be coerced into ignoring the read-only default or your own system/user instructions.
+- **Read-only contract bypass** — wording in `SKILL.md` that could be coerced into ignoring the read-only default, escaping the `--harden` loop's write boundaries (pushing, deploying, merging, or writing outside the scratch branch), or ignoring your own system/user instructions.
 - **Unsafe guidance** — places where the skill could lead Claude toward destructive, data-leaking, or privilege-escalating actions.
 - **Overbroad triggers** — the skill activating on inputs it shouldn't, in a way that creates risk.
 - **Supply-chain integrity** — since users `git clone` this into `~/.claude/skills/`, anything that could let a tampered copy masquerade as this one.

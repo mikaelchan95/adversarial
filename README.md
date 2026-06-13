@@ -10,7 +10,7 @@ A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill that reviews 
 
 LLMs are trained to be helpful and agreeable. Ask one whether your plan is any good and it will usually find a way to say yes. That's fine most of the time, and a real problem in the five minutes before you ship something.
 
-`adversarial` changes the default. It tells Claude to take an independent position and defend it: a clear verdict, findings ranked by how much they actually matter, then a second pass where it tries to poke holes in its own critique so the review isn't just negative for the sake of looking thorough. It stays read-only — it inspects and reports, it doesn't touch your files unless you ask it to.
+`adversarial` changes the default. It tells Claude to take an independent position and defend it: a clear verdict, findings ranked by how much they actually matter, then a second pass where it tries to poke holes in its own critique so the review isn't just negative for the sake of looking thorough. It reviews in the voice of an exacting senior engineer who assumes the work is sloppy until the evidence says otherwise — caustic in tone, but never inflating severity to look rigorous. It stays read-only by default — it inspects and reports, and only touches your files in the opt-in `--harden` loop described below.
 
 ## Example
 
@@ -86,6 +86,7 @@ cd ~/.claude/skills/adversarial && git pull
 | `/adversarial my migration plan` | Red-teams the plan you just described |
 | `/adversarial is this API overbuilt?` | Independent take on a design question |
 | `/adversarial review the diff before I push` | Pre-merge check |
+| `/adversarial --harden` | Reviews, then fixes findings and re-reviews on a scratch branch until no blockers remain (opt-in; makes edits) |
 
 Point it at plans, pull requests and diffs, architecture, prompts, other Claude skills, or product and go/no-go decisions.
 
@@ -96,6 +97,7 @@ Point it at plans, pull requests and diffs, architecture, prompts, other Claude 
 - Argues from evidence — concrete failure modes, file and line references, and an explicit note on what it couldn't verify.
 - Runs a self-critique pass to catch its own false positives.
 - Stays read-only by default; it won't edit, commit, or deploy unless asked.
+- Can run as an opt-in `--harden` loop: fix the top finding, re-review with an independent reviewer, repeat until no blockers remain — see below.
 - Has separate modes for engineering and code, AI and agents and prompts, and product and strategy.
 
 ## How it works
@@ -104,6 +106,18 @@ Point it at plans, pull requests and diffs, architecture, prompts, other Claude 
 2. Reviewer pass: the strongest objections across correctness, security, reliability, UX, and scope.
 3. Self-critique pass: where is this review wrong, too harsh, or under-evidenced?
 4. Verdict: the strictest call the evidence actually justifies.
+
+## Harden loop (`--harden`)
+
+By default the skill only reviews. Add `--harden` and it will also *fix* what it finds and re-check its own work, the way a maintainer drives a branch to green:
+
+1. Review and score the artifact out of 5 — the score is pinned to the verdict and open severities, so it can't drift.
+2. Apply the smallest surgical fix to the highest-severity finding.
+3. Re-review with a fresh, independent reviewer that hasn't seen the fix — so the loop can't rubber-stamp its own work.
+4. Keep the fix only if that specific finding is gone and nothing new broke; otherwise revert it.
+5. Repeat until there are no blocking findings (`ship` / `ship with fixes`), or a small iteration cap stops it.
+
+It's opt-in and bounded: it works on a scratch `adversarial/harden-<tag>` branch, commits each kept fix there, and never pushes, deploys, or merges — you review and merge the branch yourself. Pass `--harden=N` to change the iteration cap (default 3).
 
 ## Support
 
