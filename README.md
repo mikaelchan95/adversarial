@@ -1,42 +1,20 @@
-<div align="center">
+# adversarial
 
-# 🥊 adversarial
+A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill that reviews your work the way a senior engineer does when they're accountable for it — instead of agreeing with you.
 
-### The Claude Code skill that tells you the truth.
+[![License](https://img.shields.io/github/license/mikaelchan95/adversarial?style=flat-square&color=blue)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/mikaelchan95/adversarial?style=flat-square&color=555)](https://github.com/mikaelchan95/adversarial/stargazers)
+[![for Claude Code](https://img.shields.io/badge/for-Claude%20Code-d97757?style=flat-square)](https://docs.claude.com/en/docs/claude-code)
 
-**Stop shipping the things Claude was too polite to question.**
+## Why
 
-`/adversarial` turns Claude into a senior engineer who reviews your plan, code, prompt, or architecture like they're on the hook for it in production — an independent verdict, severity-ranked findings, and zero flattery.
+LLMs are trained to be helpful and agreeable. Ask one whether your plan is any good and it will usually find a way to say yes. That's fine most of the time, and a real problem in the five minutes before you ship something.
 
-<br>
+`adversarial` changes the default. It tells Claude to take an independent position and defend it: a clear verdict, findings ranked by how much they actually matter, then a second pass where it tries to poke holes in its own critique so the review isn't just negative for the sake of looking thorough. It stays read-only — it inspects and reports, it doesn't touch your files unless you ask it to.
 
-[![Stars](https://img.shields.io/github/stars/mikaelchan95/adversarial?style=for-the-badge&logo=github&color=f5c518)](https://github.com/mikaelchan95/adversarial/stargazers)
-[![License: MIT](https://img.shields.io/github/license/mikaelchan95/adversarial?style=for-the-badge&color=blue)](LICENSE)
-[![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-d97757?style=for-the-badge)](https://docs.claude.com/en/docs/claude-code)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge)](#-contributing)
-[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?style=for-the-badge)](https://github.com/sponsors/mikaelchan95)
+## Example
 
-<br>
-
-[**⚡ Install**](#-quick-start-30-seconds) · [**🎬 Demo**](#-see-it-in-action) · [**🚀 Usage**](#-usage) · [**❤️ Sponsor**](#️-support-this-project)
-
-<sub>If this saves you from one bad ship, it's worth a ⭐. Stars are how other people find it.</sub>
-
-</div>
-
----
-
-## 😬 The problem
-
-You ask Claude *"is this a good idea?"* and it says yes. You ask *"any issues with my code?"* and it finds two nits and calls it solid.
-
-LLMs are trained to be agreeable. Great for vibes — terrible for the moment right before you ship.
-
-**`adversarial` flips the default.** It makes Claude push back: skeptical, specific, and accountable — *before* the thing breaks in front of real users.
-
-## 🎬 See it in action
-
-> **You:** `/adversarial review my plan to open-source this skill`
+Input: `/adversarial review my plan to open-source this skill`
 
 ```markdown
 ## Verdict
@@ -65,38 +43,30 @@ resolves to a different name. Fix the layout and validate before publishing.
 Ship with fixes. The core skill is useful — packaging must be fixed first.
 ```
 
-<sub>☝️ Real, unedited output — the skill reviewing its own repository. It does not pull punches, even on its author.</sub>
+That's real, unedited output: the skill reviewing its own repository.
 
-## ⚡ Quick start (30 seconds)
+## Install
 
-One command. No build step, no dependencies, no config.
+One command, no build step, no dependencies:
 
 ```bash
 git clone https://github.com/mikaelchan95/adversarial.git ~/.claude/skills/adversarial
 ```
 
-Start a new Claude Code session and type:
-
-```
-/adversarial
-```
-
-That's it. 🎉
+Start a new Claude Code session and run `/adversarial`.
 
 <details>
-<summary><b>Other ways to install</b></summary>
+<summary>Other ways to install</summary>
 
-<br>
-
-**Just this one project** (instead of every project):
+For a single project instead of every project:
 
 ```bash
 git clone https://github.com/mikaelchan95/adversarial.git .claude/skills/adversarial
 ```
 
-**Prefer to copy manually?** Drop the `SKILL.md`, `references/`, and `examples/` files into `~/.claude/skills/adversarial/`. The folder name *is* the command — keep it `adversarial` and you get `/adversarial`.
+To copy manually, put `SKILL.md`, `references/`, and `examples/` under `~/.claude/skills/adversarial/`. The folder name is the command — keep it `adversarial` and you get `/adversarial`.
 
-**Updating later:**
+To update later:
 
 ```bash
 cd ~/.claude/skills/adversarial && git pull
@@ -104,62 +74,45 @@ cd ~/.claude/skills/adversarial && git pull
 
 </details>
 
-## 🚀 Usage
+## Usage
 
 ```
 /adversarial [what to review]
 ```
 
-| Try this | What happens |
-|----------|--------------|
-| `/adversarial` | Reviews the latest plan, diff, or decision already in your conversation |
+| Command | What it does |
+|---------|--------------|
+| `/adversarial` | Reviews the latest plan, diff, or decision already in the conversation |
 | `/adversarial my migration plan` | Red-teams the plan you just described |
 | `/adversarial is this API overbuilt?` | Independent take on a design question |
-| `/adversarial review the diff before I push` | Pre-merge gut check |
+| `/adversarial review the diff before I push` | Pre-merge check |
 
-**Point it at anything:** plans · pull requests & diffs · architecture · prompts · other Claude skills · product decisions · go/no-go calls.
+Point it at plans, pull requests and diffs, architecture, prompts, other Claude skills, or product and go/no-go decisions.
 
-## ✨ What you get
+## What it does
 
-- 🎯 **A real verdict** — `ship` / `ship with fixes` / `do not ship` / `reject` / `needs more evidence`. No fence-sitting.
-- 🔴 **P0–P3 severity** — blockers separated from nice-to-haves, so you know what actually stops the ship.
-- 🔬 **Evidence, not vibes** — concrete failure modes, file/line references, and an honest "here's what I couldn't verify."
-- 🪞 **A self-critique pass** — it challenges its own findings so the review isn't just performatively negative.
-- 🔒 **Read-only by default** — it inspects; it won't edit, commit, or deploy unless you explicitly ask.
-- 🧠 **Built-in modes** — tuned reviews for engineering/code, AI/agent/prompt, and product/strategy.
+- Gives a real verdict — `ship`, `ship with fixes`, `do not ship`, `reject`, or `needs more evidence`. No fence-sitting, and it won't invent problems to look rigorous: a clean `ship` is a valid answer.
+- Ranks findings P0–P3, so blockers are separated from things that can wait.
+- Argues from evidence — concrete failure modes, file and line references, and an explicit note on what it couldn't verify.
+- Runs a self-critique pass to catch its own false positives.
+- Stays read-only by default; it won't edit, commit, or deploy unless asked.
+- Has separate modes for engineering and code, AI and agents and prompts, and product and strategy.
 
-## 🧭 How it works
+## How it works
 
-1. **Scope** — figures out exactly what's being reviewed and what evidence exists.
-2. **Reviewer pass** — hunts the strongest objections across correctness, security, reliability, UX, and scope.
-3. **Self-critique pass** — looks for its own false positives and overreactions.
-4. **Verdict** — assigns the strictest *justified* call. (A clean `ship` is a valid answer — it won't manufacture drama to look rigorous.)
+1. Scope the review: what's being looked at, and what evidence exists.
+2. Reviewer pass: the strongest objections across correctness, security, reliability, UX, and scope.
+3. Self-critique pass: where is this review wrong, too harsh, or under-evidenced?
+4. Verdict: the strictest call the evidence actually justifies.
 
-## ❤️ Support this project
+## Support
 
-`adversarial` is free and MIT-licensed. If it caught a problem before your users did:
+It's MIT-licensed and free. If it caught something before your users did, a [star](https://github.com/mikaelchan95/adversarial) helps other people find it. If you want to fund more work on it — more review modes, better calibration — you can [sponsor it](https://github.com/sponsors/mikaelchan95).
 
-- ⭐ **[Star the repo](https://github.com/mikaelchan95/adversarial)** — 5 seconds, and it's the #1 thing that helps others discover it.
-- 🐦 **Share it** — post the verdict it gave you. Honest reviews make great screenshots.
-- 💖 **[Sponsor the work](https://github.com/sponsors/mikaelchan95)** — fund new review modes, better calibration, and more examples.
+## Contributing
 
-## 🤝 Contributing
+PRs welcome, especially new review modes, sharper severity calibration, and example reviews — including deliberately bad ones, which the skill uses to calibrate. Edit `SKILL.md`, `references/`, or `examples/` and describe what review behavior changed. If you hit a case where it was too harsh or too soft, [open an issue](https://github.com/mikaelchan95/adversarial/issues) with the input and the verdict you expected.
 
-PRs welcome — especially **new review modes**, sharper **severity calibration**, and **example reviews** (good *and* deliberately bad ones, so the skill can calibrate).
+## License
 
-1. Fork & clone
-2. Edit `SKILL.md`, `references/`, or `examples/`
-3. Open a PR describing what review behavior changed
-
-Found a case where it was too harsh or too soft? [Open an issue](https://github.com/mikaelchan95/adversarial/issues) with the input and the verdict you expected.
-
-## 📄 License
-
-[MIT](LICENSE) © 2026 [Mikael Chan](https://github.com/mikaelchan95) — use it, fork it, ship it.
-
-<div align="center">
-<br>
-<sub>Built for <a href="https://docs.claude.com/en/docs/claude-code">Claude Code</a>. If Claude keeps agreeing with you, get a second opinion that won't.</sub>
-<br><br>
-⭐ <b><a href="https://github.com/mikaelchan95/adversarial">Star this repo</a></b> if it saved you a bad ship.
-</div>
+[MIT](LICENSE) © 2026 [Mikael Chan](https://github.com/mikaelchan95).

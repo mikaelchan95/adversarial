@@ -25,8 +25,8 @@ This project hasn't cut a tagged release yet, so there is one supported version:
 
 | Version | Supported |
 | ------- | --------- |
-| `main` (latest) | :white_check_mark: |
-| Older commits / forks | :x: |
+| `main` (latest) | Yes |
+| Older commits / forks | No |
 
 Fixes ship to `main` — there are no backports. Pull the latest to stay current:
 
