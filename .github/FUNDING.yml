@@ -1,0 +1,7 @@
+# GitHub will show a "Sponsor" button once these are set up.
+# `github:` only activates after you enroll at https://github.com/sponsors
+github: [mikaelchan95]
+# Uncomment and fill in any you use:
+# ko_fi: your-handle
+# buy_me_a_coffee: your-handle
+# custom: ["https://your-site.com/donate"]
